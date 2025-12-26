@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================
+   LIGHT THEME CONFIGURATION
+   This file controls the entire website theme
+   ========================================== */
+
 * {
   margin: 0;
   padding: 0;
@@ -14,25 +19,229 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8eaf6 100%);
 }
 
+/* Light Theme Global Overrides */
+:root {
+  --color-primary: #818cf8;
+  --color-primary-hover: #6366f1;
+  --color-secondary: #a78bfa;
+  --color-accent: #f472b6;
+  --color-success: #86efac;
+  --color-warning: #fbbf24;
+  --color-error: #fca5a5;
+  --bg-light: #f9fafb;
+  --bg-lighter: #ffffff;
+  --text-dark: #1f2937;
+  --text-medium: #6b7280;
+  --text-light: #9ca3af;
+  --border-light: #e5e7eb;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Microphone Button Animations */
 .mic-button {
   transition: all 0.3s ease;
+  background: linear-gradient(135deg, #fda4af 0%, #fb7185 100%);
 }
 
 .mic-button:hover {
-  transform: scale(1.1);
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(251, 113, 133, 0.3);
 }
 
 .mic-button.recording {
-  animation: pulse 1.5s infinite;
+  animation: pulse-light 1.5s infinite;
 }
 
-@keyframes pulse {
+@keyframes pulse-light {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.7);
   }
   50% {
-    box-shadow: 0 0 0 15px rgba(239, 68, 68, 0);
+    box-shadow: 0 0 0 20px rgba(251, 113, 133, 0);
+  }
+}
+
+/* Button Overrides - Light Theme */
+button:not(.mic-button) {
+  transition: all 0.2s ease;
+}
+
+button:not(.mic-button):hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Card Styles - Light Theme */
+.card-light {
+  background: var(--bg-lighter);
+  border: 1px solid var(--border-light);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.card-light:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* Input Fields - Light Theme */
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select {
+  background-color: #f9fafb !important;
+  border-color: #e5e7eb !important;
+  transition: all 0.2s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  background-color: #ffffff !important;
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.1) !important;
+}
+
+/* Navbar Light Theme */
+nav {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* Link Hover Effects */
+a {
+  transition: color 0.2s ease;
+}
+
+/* Task Cards - Light Variants */
+.task-card-today {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  border: 1px solid #93c5fd;
+}
+
+.task-card-tomorrow {
+  background: linear-gradient(135deg, #e9d5ff 0%, #d8b4fe 100%);
+  border: 1px solid #c084fc;
+}
+
+.task-card-yesterday {
+  background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%);
+  border: 1px solid #fb923c;
+}
+
+.task-card-previous {
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  border: 1px solid #d1d5db;
+}
+
+/* Success/Error Messages - Light */
+.alert-success {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+}
+
+.alert-error {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+}
+
+.alert-info {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  border: 1px solid #93c5fd;
+  color: #1e40af;
+}
+
+/* Scrollbar Light Theme */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Loading Spinner */
+.spinner {
+  border-color: var(--color-primary);
+  border-top-color: transparent;
+}
+
+/* Checkbox Light Theme */
+input[type="checkbox"] {
+  accent-color: var(--color-primary);
+}
+
+/* Profile Image Light Border */
+img {
+  border-color: var(--border-light) !important;
+}
+
+/* Footer Light Theme */
+footer {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-top: 1px solid var(--border-light);
+}
+
+/* Gradient Backgrounds - Light Variants */
+.gradient-bg-1 {
+  background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 50%, #fce7f3 100%);
+}
+
+.gradient-bg-2 {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 50%, #fae8ff 100%);
+}
+
+.gradient-bg-3 {
+  background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 50%, #fef3c7 100%);
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Responsive Text */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: white;
+  }
+  
+  nav, footer, button {
+    display: none;
   }
 }
